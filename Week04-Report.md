@@ -1,7 +1,37 @@
 # TESTING
+
+## How to Run the Tests
+
+The tests are in `src/test/java/edu/starter/CombatantTest.java`.
+
+- VS Code (what I used): open the Testing panel and  click the green arrow next to a test.
+- Maven: `mvn test` from the project folder.
+
+To run the game: run `Main.java`, then choose a profile (1 Standard, 2 Guardian, 3 Striker).
+
+
+## Mutation Test
+
+Before the change I ran all the tests and all 14 passed.
+
+Then I changed `blockAmount()` in `Guardian.java` from `return 7;` to `return 5;` and ran the tests again. 2 tests failed:
+`t02_freshGuardianHasCorrectStats`-expected 7 but got 5
+`t04_guardianDefenseBlocksSeven`-expected 127 but got 125
+
+So my tests found the mutation.
+After that I changed it back to 7, ran the tests again and all 14 passed. I didn't commit the change.
+The other Guardian tests passed even with the mutation. `t06`, `b1` and `b2` don't use defend, and `t08` only checks the attack. `b4` passed too, because the hit is only 5, so with block 5 or block 7 the HP stays 130. If the hit was 6 or more, b4 would catch it too.
+
+
+## Metamorphic Test
+
+In `m1_powerAddsExactlyTwoAndChangesNothingElse` I made two Guardians that are the same, and gave POWER only to one of them. Then I checked that the one with POWER has 2 more attack than the other, and that the max HP and the Special damage are the same for both. I know this is right because in the spec POWER only adds 2 to the basic attack and doesn't change anything else.
+
+
 ## Verification vs Validation
 
 The game is fully deterministic: the enemy always hits for exactly 10 and there is no randomness, so the same inputs always give the same result. My implementation follows this rule correctly and all tests pass, so it is verified (the code matches the spec). But once a player finds a winning sequence (for example Special, Attack, Attack in Encounter 1), it wins every time, so there is no challenge after the first game. This is a validation problem, the spec itself does not make an interesting game, and no test can detect that.
+
 
 ## AI Reflection
 
