@@ -8,6 +8,8 @@ The game is fully deterministic: the enemy always hits for exactly 10 and there 
 Prompt (summary):I asked Claude  to read my classes and existing tests and suggest
 5 additional JUnit test ideas (setup, action, expected numbers). I gave it the rules: profile stats, Special 15 for 3 resource, Recover +3 up to 10, Defend blocks only the next hit, POWER +2 attack, RECOVERY +25 capped at max HP.
 
+I checked all the ai's numbers myself before using them. For example: Standard defends and takes 10, so 100 - (10 - 5) = 95, and then the next hit is not blocked, so 95 - 10 = 85. All five numbers were correct.
+
 Useful suggestion-defendBlocksOnlyNextHit: Standard defends, takes 10 (HP 95), then takes
 10 again (HP 85). This is exactly oracle T14 from the table, and none of my tests covered it.
 
