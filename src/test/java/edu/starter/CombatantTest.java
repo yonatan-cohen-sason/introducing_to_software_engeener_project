@@ -198,4 +198,28 @@ class CombatantTest {
         // Assert: Math.max(5 - 7, 0) = 0 damage, 130 - 0 = 130
         assertEquals(130, unit.getHP());
     }
+
+    // Spec: POWER = basic attack + 2; HP, resource and Special unchanged.
+    @Test
+    void m1_powerAddsExactlyTwoAndChangesNothingElse(){
+        // Arrange
+        Combatant before = new Guardian("player", 5);
+        Combatant upgraded = new Guardian("player", 5);
+
+        // Act: POWER on exactly one of them
+        upgraded.change_deal_damage(2);
+
+        // Assert: attack of upgraded == attack of before + 2
+        assertEquals(before.get_deal_damage() + 2, upgraded.get_deal_damage());
+
+        // Assert: max HP is the same
+        assertEquals(before.maxHP(), upgraded.maxHP());
+
+        // Assert: Special deals the same damage to two fresh enemies
+        Combatant enemyA = new Standard("a", 30);
+        Combatant enemyB = new Standard("b", 30);
+        before.special(enemyA);
+        upgraded.special(enemyB);
+        assertEquals(enemyA.getHP(), enemyB.getHP());
+    }
 }
