@@ -48,7 +48,7 @@ abstract class Combatant{
     }
     /**
     * @pre dam>=0
-    * @post this.HP == Math.max(oldHP - Math.max(dam-blockAmount(),0),0) if defending; or this.HP == Math.max(oldHP - dam,0);
+    * @post if defending: this.HP == Math.max(oldHP - Math.max(dam-blockAmount(),0),0) and defence becomes false; otherwise this.HP == Math.max(oldHP - dam,0);
     */
      public void damage(int dam){
         if (this.defence == true){
