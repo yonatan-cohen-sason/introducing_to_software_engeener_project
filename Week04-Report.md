@@ -36,6 +36,18 @@ I took the expected numbers from the rules in the homework, not from what my cod
 t01-t13 are from the table in the homework (T01-T13).
 
 
+## Partitions and Boundaries
+
+Resource for Special
+If you have 0-2 resource, Special doesn't work and nothing changes (t10). If you have 3 or more it works, you lose 3 resource and the enemy loses 15 (b3). The line is between 2 and 3, so in b3 I used exactly 3.
+
+Damage vs HP
+If the hit is smaller than your HP you stay alive (b1, 129 on 130 = 1 HP). If it's exactly your HP you get to 0 (b2). If it's bigger, you still stay at 0 and not minus (t06).
+
+Black box / white box
+I got most of the tests from the rules (black box). b4 is the only white box one. I saw in the code that `damage()` only blocked if `dam >= blockAmount()`, so I wanted to check a hit smaller than the block. The test failed, so I found a bug and fixed `damage()`.
+
+
 ## Mutation Test
 
 Before the change I ran all the tests and all 14 passed.
