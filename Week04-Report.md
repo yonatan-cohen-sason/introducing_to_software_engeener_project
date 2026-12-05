@@ -9,6 +9,32 @@ The tests are in `src/test/java/edu/starter/CombatantTest.java`.
 
 To run the game: run `Main.java`, then choose a profile (1 Standard, 2 Guardian, 3 Striker).
 
+Maven is not installed on my computer, so `mvn test` didn't work for me. I ran all the tests from VS Code instead.
+
+
+## Oracle Table
+I took the expected numbers from the rules in the homework, not from what my code prints.
+
+| Test | Type | What it checks | Expected |
+|---|---|---|---|
+| t01 | Unit | new Standard | 100 HP, attack 10, block 5 |
+| t02 | Unit | new Guardian | 130 HP, attack 8, block 7 |
+| t03 | Unit | new Striker | 80 HP, attack 12, block 5 |
+| t04 | Unit | Guardian defends and gets hit for 10 | HP 127 |
+| t05 | Unit | Striker defends and gets hit for 10 | HP 75 |
+| t06 | Unit | Guardian gets hit for 200 | HP 0 |
+| t07 | Unit | Striker at 70 HP heals 25 | HP 80 |
+| t08 | Unit | Guardian gets POWER | attack 10 |
+| t10 | Integration | second Special with only 2 resource in a real fight | win, HP 80, resource 2 |
+| t13 | Integration | POWER stays in the second fight | win, HP 50, attack 12 |
+| b1 | Boundary | Guardian gets hit for 129 | HP 1 |
+| b2 | Boundary | Guardian gets hit for 130 | HP 0 |
+| b3 | Boundary | Special with exactly 3 resource | works, resource 0, enemy 15 |
+| b4 | Boundary | Guardian defends and gets hit for 5 | HP 130 |
+| m1 | Metamorphic | two Guardians, only one gets POWER | +2 attack, same max HP, same Special |
+
+t01-t13 are from the table in the homework (T01-T13).
+
 
 ## Mutation Test
 
